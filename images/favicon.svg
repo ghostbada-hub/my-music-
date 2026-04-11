@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DéDégné">
+  <title>DéDégné</title>
+  <!-- Fond sombre -->
+  <rect width="64" height="64" fill="#0D0820"/>
+  <!-- Cadre doré -->
+  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.5"/>
+  <!-- Losange décoratif haut -->
+  <rect x="28.5" y="5.5" width="7" height="7" fill="#C9A84C" transform="rotate(45 32 9)" opacity="0.6"/>
+  <!-- Texte D principal -->
+  <text x="32" y="36"
+        font-family="'Cinzel', 'Cormorant Garamond', Georgia, serif"
+        font-size="28"
+        font-weight="700"
+        letter-spacing="1"
+        text-anchor="middle"
+        fill="#C9A84C">D</text>
+  <!-- Trait décoratif -->
+  <line x1="14" y1="43" x2="50" y2="43" stroke="#C9A84C" stroke-width="0.7" opacity="0.5"/>
+  <!-- Sous-texte -->
+  <text x="32" y="53"
+        font-family="'Raleway', Arial, sans-serif"
+        font-size="5.5"
+        font-weight="300"
+        letter-spacing="2"
+        text-anchor="middle"
+        fill="#C9A84C"
+        opacity="0.85">DDN</text>
+  <!-- Ornements côtés -->
+  <polygon points="6,32 10,29 10,35" fill="#C9A84C" opacity="0.6"/>
+  <polygon points="58,32 54,29 54,35" fill="#C9A84C" opacity="0.6"/>
+</svg>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t=localStorage.getItem('dedegne-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DéDégné Mariage — Robes de mariée africaines sur mesure à Lomé, Togo. Packages complets, galerie mariage, tarifs et prise de rendez-vous en ligne.">
+<meta name="keywords" content="robe mariée africaine Lomé, mariage africain Togo, couture mariage Lomé, robe de mariée kente, mariage DéDégné">
+<meta property="og:title" content="Mariage — DéDégné | Haute Couture Africaine Lomé">
+<meta property="og:description" content="Robes de mariée africaines sur mesure. Packages complets, galerie et tarifs.">
+<meta property="og:image" content="https://dedegne.tg/images/robe-mariee-royale-1.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D0820">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>💒 Mariage — DéDégné | Haute Couture Africaine Lomé</title>
+<link rel="stylesheet" href="css/style-merged.css">
+<link rel="canonical" href="https://dedegne.tg/mariage.html">
+<style>
+/* ══ HERO MARIAGE ══ */
+.mariage-hero{
+  min-height:100vh;
+  background:linear-gradient(180deg,rgba(6,3,15,0.3) 0%,rgba(13,8,32,0.85) 70%,#0D0820 100%),
+    url('images/robe-mariee-royale-1.jpg') center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;
+}
+.mariage-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center bottom,rgba(201,168,76,0.15),transparent 70%);
+}
+.mariage-hero .eyebrow{
+  font-family:'Cinzel',serif;font-size:0.75rem;
+  letter-spacing:0.4em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:1.5rem;
+}
+.mariage-hero h1{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,8vw,5.5rem);
+  font-weight:300;color:var(--cream);line-height:1.05;
+  margin-bottom:1.5rem;
+}
+.mariage-hero h1 em{color:var(--gold);font-style:italic;}
+.mariage-hero p{
+  color:rgba(240,234,248,0.75);font-size:1rem;
+  max-width:500px;margin:0 auto 2.5rem;line-height:1.7;
+}
+.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-mariage-main{
+  background:linear-gradient(135deg,var(--gold),#a87d2a);
+  color:#06030F;padding:1rem 2.2rem;border-radius:50px;
+  font-family:'Cinzel',serif;font-weight:700;font-size:0.85rem;
+  letter-spacing:0.12em;text-decoration:none;
+  transition:transform 0.3s,box-shadow 0.3s;
+  box-shadow:0 4px 24px rgba(201,168,76,0.4);
+}
+.btn-mariage-main:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(201,168,76,0.5);}
+.btn-mariage-outline{
+  border:1px solid rgba(201,168,76,0.5);color:var(--gold);
+  padding:1rem 2rem;border-radius:50px;
+  font-family:'Cinzel',serif;font-size:0.85rem;
+  letter-spacing:0.1em;text-decoration:none;transition:all 0.3s;
+}
+.btn-mariage-outline:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);}
+
+/* ══ SECTIONS ══ */
+.mariage-section{padding:5rem 2rem;max-width:1100px;margin:0 auto;}
+.section-eyebrow{
+  font-family:'Cinzel',serif;font-size:0.7rem;
+  letter-spacing:0.4em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:0.8rem;text-align:center;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:300;
+  color:var(--cream);text-align:center;margin-bottom:1rem;
+}
+.section-sub{
+  text-align:center;color:var(--gray);
+  font-size:0.9rem;max-width:550px;
+  margin:0 auto 3rem;line-height:1.7;
+}
+
+/* ══ GALERIE MARIAGE ══ */
+.mariage-gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto auto;
+  gap:8px;
+}
+.mg-item{position:relative;overflow:hidden;cursor:pointer;}
+.mg-item:first-child{grid-column:span 2;grid-row:span 2;}
+.mg-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;min-height:200px;}
+.mg-item:hover img{transform:scale(1.06);}
+.mg-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(6,3,15,0.85),transparent 60%);
+  opacity:0;transition:opacity 0.4s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.2rem;
+}
+.mg-item:hover .mg-overlay{opacity:1;}
+.mg-overlay h3{font-family:'Cinzel',serif;color:var(--gold);font-size:0.85rem;letter-spacing:0.1em;}
+.mg-overlay p{color:var(--cream);font-size:0.75rem;opacity:0.8;}
+
+/* ══ PACKAGES ══ */
+.packages-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;
+}
+.package-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(201,168,76,0.2);
+  border-radius:20px;padding:2rem;
+  position:relative;transition:transform 0.3s,border-color 0.3s;
+}
+.package-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,0.5);}
+.package-card.featured{
+  border-color:var(--gold);
+  background:linear-gradient(135deg,rgba(201,168,76,0.06),rgba(90,60,170,0.08));
+}
+.pkg-badge{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#06030F;
+  font-size:0.65rem;font-weight:700;
+  padding:0.25rem 1rem;border-radius:20px;
+  letter-spacing:0.1em;white-space:nowrap;
+}
+.pkg-icon{font-size:2.5rem;text-align:center;display:block;margin-bottom:1rem;}
+.pkg-name{
+  font-family:'Cinzel',serif;color:var(--gold-light);
+  font-size:1.1rem;text-align:center;margin-bottom:0.5rem;
+}
+.pkg-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;color:var(--gold);
+  text-align:center;margin-bottom:1.5rem;
+}
+.pkg-price small{font-size:0.9rem;color:var(--gray);}
+.pkg-features{list-style:none;margin-bottom:1.5rem;}
+.pkg-features li{
+  padding:0.5rem 0;border-bottom:1px solid rgba(255,255,255,0.06);
+  font-size:0.82rem;color:var(--cream);display:flex;align-items:center;gap:0.6rem;
+}
+.pkg-features li::before{content:'✦';color:var(--gold);font-size:0.6rem;flex-shrink:0;}
+.pkg-btn{
+  display:block;width:100%;
+  background:linear-gradient(135deg,var(--gold),#a87d2a);
+  color:#06030F;border:none;border-radius:10px;
+  padding:0.85rem;font-family:'Cinzel',serif;
+  font-weight:700;font-size:0.82rem;letter-spacing:0.1em;
+  cursor:pointer;transition:opacity 0.2s;text-align:center;
+  text-decoration:none;
+}
+.pkg-btn:hover{opacity:0.88;}
+.pkg-btn.outline{
+  background:transparent;
+  border:1px solid rgba(201,168,76,0.4);
+  color:var(--gold);
+}
+.pkg-btn.outline:hover{background:rgba(201,168,76,0.1);}
+
+/* ══ ÉTAPES ══ */
+.steps-row{
+  display:flex;flex-wrap:wrap;gap:1.5rem;
+  justify-content:center;
+}
+.step-item{
+  flex:1;min-width:200px;max-width:230px;
+  text-align:center;
+}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(201,168,76,0.12);
+  border:1px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold);
+  margin:0 auto 1rem;
+}
+.step-item h3{
+  font-family:'Cinzel',serif;font-size:0.85rem;
+  color:var(--gold-light);letter-spacing:0.1em;margin-bottom:0.5rem;
+}
+.step-item p{font-size:0.78rem;color:var(--gray);line-height:1.6;}
+
+/* ══ TÉMOIGNAGES MARIÉES ══ */
+.temoignages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;}
+.temoignage-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,168,76,0.15);
+  border-radius:14px;padding:1.5rem;
+}
+.temoignage-stars{color:var(--gold);font-size:1rem;margin-bottom:0.8rem;}
+.temoignage-text{
+  font-style:italic;color:var(--cream);
+  font-size:0.85rem;line-height:1.7;margin-bottom:1rem;
+  font-family:'Cormorant Garamond',serif;
+}
+.temoignage-author{
+  font-size:0.75rem;color:var(--gray);
+  letter-spacing:0.1em;
+}
+
+/* ══ CTA FINAL ══ */
+.mariage-cta-section{
+  background:linear-gradient(135deg,rgba(217,70,168,0.1),rgba(201,168,76,0.1));
+  border-top:1px solid rgba(201,168,76,0.15);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  padding:5rem 2rem;text-align:center;
+}
+
+@media(max-width:600px){
+  .mariage-gallery{grid-template-columns:1fr 1fr;}
+  .mg-item:first-child{grid-column:span 2;}
+  .packages-grid{grid-template-columns:1fr;}
+}
+[data-theme="light"] .package-card{background:rgba(42,16,80,0.04);}
+[data-theme="light"] .temoignage-card{background:rgba(42,16,80,0.04);}
+[data-theme="light"] .step-num{background:rgba(42,16,80,0.08);}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo" aria-label="DéDégné – Accueil">
+      <img src="images/logo.svg" alt="DéDégné" class="logo-img">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+      <span class="hamburger"></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="galerie.html">Galerie</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="mariage.html" class="active">Mariage</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="about.html">À Propos</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <a href="https://wa.me/22893264411" class="nav-wa-btn" target="_blank">
+          📱 WhatsApp
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="mariage-hero">
+  <p class="eyebrow">💒 Collection Mariage 2026</p>
+  <h1>Votre Grand Jour,<br>Notre <em>Chef-d'Œuvre</em></h1>
+  <p>Des robes de mariée africaines sur mesure qui honorent vos origines et subliment votre beauté. De la première mesure au grand jour.</p>
+  <div class="hero-ctas">
+    <a href="https://wa.me/22893264411?text=Bonjour%20D%C3%A9D%C3%A9gn%C3%A9%20%F0%9F%92%92%0A%0AJe%20souhaite%20un%20devis%20pour%20ma%20robe%20de%20mari%C3%A9e." target="_blank" class="btn-mariage-main">Demander un devis gratuit</a>
+    <a href="#packages" class="btn-mariage-outline">Voir les packages</a>
+  </div>
+</section>
+
+<!-- ═══ GALERIE MARIAGE ═══ -->
+<section style="background:var(--black);padding:4rem 2rem;">
+  <div class="section-eyebrow">✦ Galerie</div>
+  <h2 class="section-title">Nos Créations Mariage</h2>
+  <p class="section-sub">Chaque robe est une œuvre unique, conçue en dialogue avec la mariée et réalisée à la main dans notre atelier de Lomé.</p>
+  <div class="mariage-gallery" style="max-width:900px;margin:0 auto;">
+    <div class="mg-item" onclick="ddgZoom(this)">
+      <img src="images/robe-mariee-royale-1.jpg" alt="Robe de mariée royale DéDégné - Kente et dentelle">
+      <div class="mg-overlay"><h3>Robe Royale N°1</h3><p>Kente & Dentelle · Sur mesure</p></div>
+    </div>
+    <div class="mg-item" onclick="ddgZoom(this)">
+      <img src="images/robe-mariee-royale-2.jpg" alt="Robe de mariée africaine 2">
+      <div class="mg-overlay"><h3>Robe Royale N°2</h3><p>Shweshwe & Soie · Sur mesure</p></div>
+    </div>
+    <div class="mg-item" onclick="ddgZoom(this)">
+      <img src="images/ensemble-couple-rose.jpg" alt="Tenue couple mariage rose">
+      <div class="mg-overlay"><h3>Ensemble Couple</h3><p>Assortis · Wax & Satin</p></div>
+    </div>
+    <div class="mg-item" onclick="ddgZoom(this)">
+      <img src="images/robe-soiree-africaine.jpg" alt="Tenue réception mariage">
+      <div class="mg-overlay"><h3>Tenue 2ème Jour</h3><p>Réception · Ankara Premium</p></div>
+    </div>
+    <div class="mg-item" onclick="ddgZoom(this)">
+      <img src="images/couple-elegant-vert.jpg" alt="Couple élégant mariage africain">
+      <div class="mg-overlay"><h3>Couple Élégant</h3><p>Vert & Or · Wax brodé</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKAGES ═══ -->
+<section class="mariage-section" id="packages">
+  <div class="section-eyebrow">✦ Tarifs</div>
+  <h2 class="section-title">Nos Packages Mariage</h2>
+  <p class="section-sub">Des formules complètes adaptées à chaque budget, toujours avec la même exigence de qualité artisanale.</p>
+
+  <div class="packages-grid">
+    <!-- Essentiel -->
+    <div class="package-card">
+      <span class="pkg-icon">✨</span>
+      <div class="pkg-name">Pack Essentiel</div>
+      <div class="pkg-price">dès <strong>150 000</strong> <small>FCFA</small></div>
+      <ul class="pkg-features">
+        <li>Robe de mariée sur mesure</li>
+        <li>Voile assorti</li>
+        <li>2 séances d'essayage</li>
+        <li>Retouches incluses</li>
+        <li>Livraison à Lomé</li>
+        <li>Délai : 4–6 semaines</li>
+      </ul>
+      <a href="https://wa.me/22893264411?text=Bonjour%20D%C3%A9D%C3%A9gn%C3%A9%20%F0%9F%92%92%0A%0AJe%20suis%20int%C3%A9ress%C3%A9e%20par%20le%20Pack%20Essentiel%20Mariage%20(d%C3%A8s%20150%20000%20FCFA).%0APouvez-vous%20me%20donner%20plus%20d%27informations%20?" target="_blank" class="pkg-btn outline">Demander un devis</a>
+    </div>
+
+    <!-- Premium -->
+    <div class="package-card featured">
+      <span class="pkg-badge">⭐ PLUS CHOISI</span>
+      <span class="pkg-icon">💎</span>
+      <div class="pkg-name">Pack Premium</div>
+      <div class="pkg-price">dès <strong>280 000</strong> <small>FCFA</small></div>
+      <ul class="pkg-features">
+        <li>Robe de mariée sur mesure</li>
+        <li>Tenue couple assortie</li>
+        <li>4 séances d'essayage</li>
+        <li>Voile & accessoires inclus</li>
+        <li>Conseil coiffure traditionnelle</li>
+        <li>Livraison prioritaire</li>
+        <li>Délai : 3–5 semaines</li>
+      </ul>
+      <a href="https://wa.me/22893264411?text=Bonjour%20D%C3%A9D%C3%A9gn%C3%A9%20%F0%9F%92%92%0A%0AJe%20suis%20int%C3%A9ress%C3%A9e%20par%20le%20Pack%20Premium%20Mariage%20(d%C3%A8s%20280%20000%20FCFA).%0APouvez-vous%20me%20contacter%20?" target="_blank" class="pkg-btn">Choisir ce package</a>
+    </div>
+
+    <!-- Royal -->
+    <div class="package-card" style="border-color:rgba(217,70,168,0.3);">
+      <span class="pkg-icon">👑</span>
+      <div class="pkg-name" style="color:#E891D4;">Pack Royal</div>
+      <div class="pkg-price" style="color:#E891D4;">dès <strong>500 000</strong> <small>FCFA</small></div>
+      <ul class="pkg-features">
+        <li>Robe mariée + tenue 2ème jour</li>
+        <li>Tenue couple + famille (6 pers.)</li>
+        <li>6 séances d'essayage</li>
+        <li>Coordinatrice style dédiée</li>
+        <li>Accessoires complets</li>
+        <li>Service photo partenaire</li>
+        <li>Livraison domicile</li>
+      </ul>
+      <a href="https://wa.me/22893264411?text=Bonjour%20D%C3%A9D%C3%A9gn%C3%A9%20%F0%9F%92%92%0A%0AJe%20suis%20int%C3%A9ress%C3%A9e%20par%20le%20Pack%20Royal%20Mariage.%0APouvez-vous%20me%20contacter%20pour%20un%20rendez-vous%20?" target="_blank" class="pkg-btn" style="background:linear-gradient(135deg,#D946A8,#a8298a);color:#fff;">Réserver ma consultation</a>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:var(--gray);font-size:0.78rem;margin-top:2rem;">
+    * Tous les tarifs sont indicatifs et varient selon le tissu choisi, les broderies et ornements. Devis personnalisé gratuit sur demande.
+  </p>
+</section>
+
+<!-- ═══ COMMENT ÇA MARCHE ═══ -->
+<section style="background:var(--charcoal);padding:5rem 2rem;">
+  <div class="section-eyebrow">✦ Processus</div>
+  <h2 class="section-title">Comment ça marche ?</h2>
+  <p class="section-sub">De votre premier contact à votre grand jour, nous vous accompagnons à chaque étape.</p>
+  <div class="steps-row" style="max-width:900px;margin:0 auto;">
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <h3>Consultation</h3>
+      <p>Premier RDV pour comprendre vos envies, votre style et votre budget. On écoute vos rêves.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <h3>Création du design</h3>
+      <p>Notre couturière crée des esquisses personnalisées selon vos inspirations et votre morphologie.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <h3>Sélection des tissus</h3>
+      <p>Nous choisissons ensemble les tissus africains qui vous correspondent : Kente, Ankara, Satin…</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <h3>Essayages</h3>
+      <p>Plusieurs séances pour affiner chaque détail jusqu'à la perfection absolue.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <h3>Livraison 💒</h3>
+      <p>Votre tenue est prête, emballée avec soin et livrée pour votre grand jour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TÉMOIGNAGES MARIÉES ═══ -->
+<section class="mariage-section">
+  <div class="section-eyebrow">✦ Avis mariées</div>
+  <h2 class="section-title">Ce qu'elles disent</h2>
+  <div class="temoignages-grid">
+    <div class="temoignage-card">
+      <div class="temoignage-stars">★★★★★</div>
+      <p class="temoignage-text">« Ma robe de mariée était un véritable chef-d'œuvre. Tous mes invités ont été émerveillés par les broderies kente. DéDégné a su capturer exactement ce que je voulais. »</p>
+      <div class="temoignage-author">— Amina K., mariée en mars 2026 · Lomé</div>
+    </div>
+    <div class="temoignage-card">
+      <div class="temoignage-stars">★★★★★</div>
+      <p class="temoignage-text">« Le pack Premium valait chaque centime. La tenue de mon mari assorti à ma robe était parfaite. On nous a photographiés toute la soirée ! »</p>
+      <div class="temoignage-author">— Kofi & Afi S., mariés en janvier 2026 · Atakpamé</div>
+    </div>
+    <div class="temoignage-card">
+      <div class="temoignage-stars">★★★★★</div>
+      <p class="temoignage-text">« La couturière est exceptionnellement patiente et à l'écoute. Elle a proposé des idées auxquelles je n'avais pas pensé et le résultat était magnifique. »</p>
+      <div class="temoignage-author">— Fatoumata D., mariée en février 2026 · Lomé</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<div class="mariage-cta-section">
+  <p class="section-eyebrow">✦ Votre grand jour vous attend</p>
+  <h2 class="section-title">Commençons à créer<br>votre robe de rêve</h2>
+  <p style="color:var(--gray);max-width:420px;margin:0 auto 2.5rem;font-size:0.9rem;line-height:1.7;">
+    Les places pour la saison 2026 se remplissent vite. Contactez-nous dès maintenant pour réserver votre créneau de consultation.
+  </p>
+  <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+    <a href="https://wa.me/22893264411?text=Bonjour%20D%C3%A9D%C3%A9gn%C3%A9%20%F0%9F%92%92%0A%0AJe%20voudrais%20r%C3%A9server%20une%20consultation%20mariage.%0APouvez-vous%20me%20contacter%20?" target="_blank" class="btn-mariage-main">📱 Réserver ma consultation</a>
+    <button onclick="ddgOpen('modal-rdv')" class="btn-mariage-outline">📅 Prendre RDV en ligne</button>
+  </div>
+</div>
+
+<!-- FOOTER (repris du site) -->
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo" aria-label="DéDégné – Accueil"><img loading="lazy" src="images/logo.svg" alt="DéDégné – Maison de Couture" class="logo-img"></a>
+    <div class="footer-links">
+      <a href="galerie.html">Galerie</a><a href="services.html">Services</a><a href="mariage.html">Mariage</a><a href="portfolio.html">Portfolio</a><a href="about.html">À Propos</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-socials">
+      <a href="https://wa.me/22893264411" target="_blank">📱 WhatsApp</a>
+      <a href="https://www.facebook.com/dedegne" target="_blank">📘 Facebook</a>
+      <a href="https://www.instagram.com/dedegne" target="_blank">📸 Instagram</a>
+      <a href="https://www.tiktok.com/@dedegne" target="_blank">🎵 TikTok</a>
+    </div>
+    <p>© 2026 DEDEGNE — Haute Couture Africaine | Lomé, Togo</p>
+  </div>
+</footer>
+
+<!-- Zoom modal simple -->
+<div id="ddg-zoom-overlay" style="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.95);display:none;align-items:center;justify-content:center;" onclick="this.style.display='none'">
+  <img id="ddg-zoom-img" style="max-height:90vh;max-width:92vw;object-fit:contain;" alt="">
+</div>
+<script>
+function ddgZoom(el){
+  var img=el.querySelector('img');
+  document.getElementById('ddg-zoom-img').src=img.src;
+  document.getElementById('ddg-zoom-overlay').style.display='flex';
+}
+</script>
+
+<script src="js/app.js"></script>
+<script src="footer-modules.js"></script>
+</body>
+</html>

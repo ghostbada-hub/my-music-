@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>(function(){var t=localStorage.getItem('dedegne-theme')||'dark';document.documentElement.setAttribute('data-theme',t);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Boutique DéDégné — Commandez vos créations africaines sur mesure. Robes, ensembles, tenues mariage. Lomé, Togo.">
+<meta name="keywords" content="boutique couture africaine Lomé, commande robe mesure Togo, DéDégné boutique">
+<meta property="og:title" content="Boutique — DéDégné | Couture Africaine Lomé">
+<meta property="og:image" content="https://dedegne.tg/images/robe-soiree-africaine.jpg">
+<meta name="theme-color" content="#0D0820">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Boutique — DéDégné | Couture Africaine Lomé, Togo</title>
+<link rel="stylesheet" href="css/style-merged.css">
+<link rel="canonical" href="https://dedegne.tg/boutique.html">
+<style>
+.shop-filters{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin:2rem 0 2.5rem;}
+.filter-btn{background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.25);border-radius:50px;padding:.5rem 1.2rem;color:var(--cream);font-size:.78rem;letter-spacing:.08em;cursor:pointer;transition:all .25s;font-family:'Raleway',sans-serif;}
+.filter-btn:hover,.filter-btn.active{background:rgba(201,168,76,.15);border-color:var(--gold);color:var(--gold);}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem;margin-bottom:4rem;}
+.shop-card{background:rgba(255,255,255,.03);border:1px solid rgba(201,168,76,.12);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;}
+.shop-card:hover{transform:translateY(-6px);border-color:rgba(201,168,76,.4);box-shadow:0 12px 40px rgba(0,0,0,.4);}
+.shop-card-img{position:relative;overflow:hidden;aspect-ratio:3/4;}
+.shop-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.shop-card:hover .shop-card-img img{transform:scale(1.07);}
+.shop-card-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#06030F;font-size:.62rem;font-weight:700;padding:.25rem .65rem;border-radius:20px;letter-spacing:.1em;text-transform:uppercase;}
+.shop-card-badge.new{background:#25D366;color:#fff;}
+.shop-card-badge.popular{background:#D946A8;color:#fff;}
+.shop-card-actions{position:absolute;bottom:12px;right:12px;display:flex;flex-direction:column;gap:.4rem;opacity:0;transform:translateX(10px);transition:opacity .3s,transform .3s;}
+.shop-card:hover .shop-card-actions{opacity:1;transform:translateX(0);}
+.card-action-btn{width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:transform .2s;}
+.card-action-btn:hover{transform:scale(1.1);}
+.btn-cart{background:var(--gold);color:#06030F;}
+.btn-wish{background:rgba(217,70,168,.9);color:#fff;}
+.btn-share{background:rgba(37,211,102,.9);color:#fff;}
+.shop-card-body{padding:1.2rem;}
+.shop-card-cat{font-size:.65rem;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:.4rem;}
+.shop-card-title{font-family:'Cinzel',serif;font-size:.92rem;color:var(--cream);margin-bottom:.3rem;}
+.shop-card-desc{font-size:.75rem;color:var(--gray);margin-bottom:1rem;}
+.shop-card-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
+.shop-card-price{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);}
+.shop-card-price small{font-size:.7rem;color:var(--gray);}
+.shop-btn-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:8px;padding:.5rem 1rem;font-size:.75rem;font-weight:700;cursor:pointer;letter-spacing:.05em;text-decoration:none;display:inline-block;transition:opacity .2s;}
+.shop-btn-wa:hover{opacity:.88;}
+.modal{position:fixed;inset:0;z-index:99990;background:rgba(6,3,15,.88);display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-content{background:linear-gradient(135deg,#1A1040,#0D0820);border:1px solid rgba(201,168,76,.3);border-radius:20px;padding:2rem;width:90%;max-width:480px;max-height:85vh;overflow-y:auto;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--gray);font-size:1.5rem;cursor:pointer;}
+.cart-total{font-family:'Cinzel',serif;color:var(--gold);font-size:1.1rem;text-align:center;padding:1rem 0;margin:1rem 0;border-top:1px solid rgba(201,168,76,.2);border-bottom:1px solid rgba(201,168,76,.2);}
+.checkout-btn{width:100%;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;border:none;border-radius:10px;padding:1rem;font-family:'Cinzel',serif;font-size:.9rem;font-weight:700;cursor:pointer;letter-spacing:.1em;transition:opacity .2s;}
+.checkout-btn:hover{opacity:.88;}
+.notification{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#1A1040;border:1px solid var(--gold);color:var(--cream);padding:.8rem 1.5rem;border-radius:50px;font-size:.85rem;z-index:99999;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap;}
+.notification.show{opacity:1;}
+#scrollTopBtn{position:fixed;bottom:160px;right:20px;z-index:9990;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.4);color:var(--gold);width:42px;height:42px;border-radius:50%;font-size:1.2rem;cursor:pointer;opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;}
+.page-header{padding:7rem 2rem 2rem;text-align:center;}
+.page-header h1{font-family:'Cinzel',serif;font-size:clamp(1.8rem,5vw,3rem);color:var(--gold-light);letter-spacing:.15em;margin-bottom:.5rem;}
+.page-header p{color:var(--gray);font-size:.9rem;}
+.shop-empty{text-align:center;padding:4rem 2rem;color:var(--gray);display:none;}
+@media(max-width:480px){.shop-grid{grid-template-columns:repeat(2,1fr);gap:.8rem;}.shop-card-body{padding:.8rem;}.shop-card-title{font-size:.78rem;}}
+[data-theme="light"] .shop-card{background:rgba(42,16,80,.04);}
+[data-theme="light"] .modal-content{background:#F5EEFF;}
+</style>
+</head>
+<body>
+<div class="grain-overlay" aria-hidden="true"></div>
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">🍪 Nous utilisons des cookies pour améliorer votre expérience. <a href="politique-confidentialite.html" class="cookie-link">En savoir plus</a></div>
+  <div class="cookie-actions">
+    <button class="cookie-btn cookie-refuse" onclick="refuseCookies()">Refuser</button>
+    <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Accepter</button>
+  </div>
+</div>
+<nav id="navbar">
+  <a href="index.html" class="logo"><img src="images/logo.svg" alt="DéDégné" class="logo-img"></a>
+  <button class="mobile-menu-btn" id="menuBtn" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="boutique.html" class="active">Boutique</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="mariage.html">💒 Mariage</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">À Propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" aria-label="Mode jour/nuit">
+      <span class="theme-toggle-icon">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+      </span>
+    </button>
+    <a href="https://wa.me/22893264411?text=Bonjour%20D%C3%A9D%C3%A9gn%C3%A9%2C%20je%20souhaite%20commander" target="_blank" class="nav-rdv-btn">Commander</a>
+    <button class="cart-btn" onclick="openCart()">Panier <span class="cart-count">0</span></button>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay" onclick="closeMobileMenu()"></div>
+<a href="https://wa.me/22893264411" target="_blank" class="rdv-pill">📅 Commander maintenant</a>
+<a href="https://wa.me/22893264411" target="_blank" class="whatsapp-btn">
+  <svg viewBox="0 0 32 32"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.828.737 5.482 2.023 7.781L0 32l8.438-2.016A15.915 15.915 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.333c-2.547 0-4.957-.715-7.021-1.953l-.5-.302-5.188 1.239 1.25-4.896-.334-.521A13.258 13.258 0 012.667 16c0-7.364 5.969-13.333 13.333-13.333S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.302-9.698c-.396-.198-2.354-1.156-2.719-1.292-.365-.135-.63-.198-.896.198-.266.396-1.031 1.292-1.266 1.558-.234.266-.469.302-.865.104-.396-.198-1.677-.615-3.198-1.969-1.177-1.052-1.974-2.354-2.208-2.75-.234-.396-.026-.609.177-.802.177-.177.396-.469.594-.698.198-.234.266-.396.396-.661.135-.266.073-.5-.026-.698-.104-.198-.896-2.156-1.229-2.953-.323-.781-.656-.677-.896-.677-.234 0-.5-.026-.766-.026s-.698.104-1.063.5c-.365.396-1.396 1.365-1.396 3.323s1.427 3.854 1.625 4.115c.198.266 2.813 4.302 6.823 6.031.953.411 1.698.656 2.281.844.958.302 1.833.26 2.521.156.771-.115 2.354-.958 2.688-1.885.333-.927.333-1.719.234-1.885-.104-.177-.365-.281-.766-.479z"/></svg>
+</a>
+
+<div class="page-header">
+  <h1>Boutique</h1>
+  <p>Toutes nos créations sont réalisées sur mesure dans notre atelier de Lomé</p>
+</div>
+
+<div class="container">
+  <div class="shop-filters" id="shopFilters">
+    <button class="filter-btn active" data-cat="all">Tout voir</button>
+    <button class="filter-btn" data-cat="robes">Robes</button>
+    <button class="filter-btn" data-cat="ensembles">Ensembles</button>
+    <button class="filter-btn" data-cat="mariage">Mariage</button>
+    <button class="filter-btn" data-cat="couple">Couple</button>
+    <button class="filter-btn" data-cat="casual">Casual Chic</button>
+  </div>
+  <div class="shop-grid" id="shopGrid"></div>
+  <div class="shop-empty" id="shopEmpty"><p style="font-size:2rem">🔍</p><p>Aucune création dans cette catégorie pour le moment.</p></div>
+</div>
+
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo"><img loading="lazy" src="images/logo.svg" alt="DéDégné" class="logo-img"></a>
+    <div class="footer-links">
+      <a href="galerie.html">Galerie</a><a href="boutique.html">Boutique</a><a href="services.html">Services</a><a href="mariage.html">💒 Mariage</a><a href="portfolio.html">Portfolio</a><a href="about.html">À Propos</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-socials">
+      <a href="https://wa.me/22893264411" target="_blank">📱 WhatsApp</a>
+      <a href="https://www.facebook.com/dedegne" target="_blank">📘 Facebook</a>
+      <a href="https://www.instagram.com/dedegne" target="_blank">📸 Instagram</a>
+      <a href="https://www.tiktok.com/@dedegne" target="_blank">🎵 TikTok</a>
+      <a href="contact.html">✉️ Contact</a>
+    </div>
+    <p>© 2026 DEDEGNE — Haute Couture Africaine | Lomé, Togo</p>
+  </div>
+</footer>
+
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeCart()">×</button>
+    <h2 style="color:var(--gold);text-align:center;margin-bottom:1.5rem;font-family:'Cinzel',serif;font-size:1.1rem;letter-spacing:.15em;">🛒 Votre Panier</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: 0 FCFA</div>
+    <p style="color:var(--gray);font-size:.75rem;text-align:center;margin-bottom:1rem;">Toutes les créations sont réalisées sur mesure après confirmation.</p>
+    <button class="checkout-btn" onclick="checkout()">📱 Commander via WhatsApp</button>
+  </div>
+</div>
+<div class="notification" id="notification"></div>
+<button id="scrollTopBtn" aria-label="Retour en haut">↑</button>
+
+<script src="js/app.js"></script>
+<script>
+var shopBadges={1:{label:'Populaire',cls:'popular'},4:{label:'Best Seller',cls:'popular'},5:{label:'Nouveau',cls:'new'},9:{label:'Exclusif',cls:''},10:{label:'Nouveau',cls:'new'}};
+function renderShop(cat){
+  var items=cat==='all'?galleryItems:galleryItems.filter(function(i){return i.cat===cat;});
+  var grid=document.getElementById('shopGrid');
+  var empty=document.getElementById('shopEmpty');
+  if(!items.length){grid.innerHTML='';empty.style.display='block';return;}
+  empty.style.display='none';
+  var catLabels={robes:'Robes',ensembles:'Ensembles',mariage:'Mariage',couple:'Couple',casual:'Casual Chic'};
+  grid.innerHTML=items.map(function(item){
+    var badge=shopBadges[item.id];
+    var badgeHtml=badge?'<span class="shop-card-badge '+badge.cls+'">'+badge.label+'</span>':'';
+    var waMsg=encodeURIComponent('Bonjour DéDégné\nJe suis intéressée par : '+item.title+'\nPrix : '+item.price.toLocaleString('fr-FR')+' FCFA\nPouvez-vous me contacter ?');
+    var tit=item.title.replace(/'/g,"\\'");
+    return '<div class="shop-card" data-cat="'+item.cat+'"><div class="shop-card-img"><img src="'+item.img+'" alt="'+item.title+'" loading="lazy">'+badgeHtml+'<div class="shop-card-actions"><button class="card-action-btn btn-cart" onclick="addToCart('+item.id+')" title="Panier">🛒</button><button class="card-action-btn btn-wish" onclick="ddgAddToWishlist(\''+tit+'\');this.textContent=\'❤️\'" title="Wishlist">🤍</button><button class="card-action-btn btn-share" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'✨ '+tit+' chez DéDégné https://dedegne.tg\'),\'_blank\')" title="Partager">📤</button></div></div><div class="shop-card-body"><div class="shop-card-cat">'+(catLabels[item.cat]||item.cat)+'</div><div class="shop-card-title">'+item.title+'</div><div class="shop-card-desc">'+item.desc+'</div><div class="shop-card-footer"><div class="shop-card-price">dès '+item.price.toLocaleString('fr-FR')+' <small>FCFA</small></div><a href="https://wa.me/22893264411?text='+waMsg+'" target="_blank" class="shop-btn-wa">📱 Commander</a></div></div></div>';
+  }).join('');
+}
+document.getElementById('shopFilters').addEventListener('click',function(e){
+  if(!e.target.classList.contains('filter-btn'))return;
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+  e.target.classList.add('active');
+  renderShop(e.target.dataset.cat);
+});
+document.addEventListener('DOMContentLoaded',function(){renderShop('all');});
+</script>
+
+<div id="pwa-install-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:linear-gradient(135deg,#1a0a3e,#2d0f6b);color:#fff;padding:16px 20px;box-shadow:0 -4px 24px rgba(0,0,0,.5);">
+  <div style="max-width:700px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <img src="icons/icon-72x72.png" alt="DéDégné" style="width:52px;height:52px;border-radius:12px;flex-shrink:0;">
+    <div style="flex:1;min-width:180px;"><p style="margin:0;font-weight:700;">📲 Installer DéDégné</p><p style="margin:2px 0 0;font-size:.82rem;opacity:.85;">Accédez à la boutique sans connexion.</p></div>
+    <div style="display:flex;gap:10px;"><button id="pwa-install-btn" style="background:#c9a84c;color:#0D0820;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;">Installer</button><button id="pwa-dismiss-btn" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);padding:10px 16px;border-radius:8px;cursor:pointer;">Plus tard</button></div>
+  </div>
+</div>
+<script>(function(){var b=document.getElementById('pwa-install-banner'),K='dedegne-pwa-dismissed';if(localStorage.getItem(K)||window.matchMedia('(display-mode:standalone)').matches)return;var d=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();d=e;setTimeout(function(){b.style.display='block';},2500);});document.getElementById('pwa-install-btn').addEventListener('click',function(){b.style.display='none';if(d){d.prompt();d=null;}});document.getElementById('pwa-dismiss-btn').addEventListener('click',function(){b.style.display='none';localStorage.setItem(K,'1');});})();</script>
+<script src="footer-modules.js"></script>
+</body>
+</html>
